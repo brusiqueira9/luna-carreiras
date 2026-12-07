@@ -1,0 +1,1718 @@
+/*
+ * Luna Carreiras — calibração tipográfica de operação
+ *
+ * As superfícies grafite da direção Linear são preservadas. O ganho de
+ * legibilidade vem do texto branco, do limão em ações/foco e de estados
+ * semânticos que continuam independentes.
+ */
+:root {
+  color-scheme: dark;
+  --fundo: #101113;
+  --lateral: #101113;
+  --superficie: #17181b;
+  --elevada: #1e1f23;
+  --linha: #2b2c31;
+  --texto: #f7faf4;
+  --secundario: #bcc7bf;
+  --menta: #9b9ff5;
+  --lima: #c7f36b;
+  --destaque: #c7f36b;
+  --primario: #6468d9;
+  --acao: var(--lima);
+  --acao-contraste: #11170d;
+  --sucesso: #8dbfaa;
+  --alerta: #d7ba88;
+  --erro: #da999e;
+  --sombra: 0 12px 40px #0005;
+}
+
+body {
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+::selection {
+  color: #fff;
+  background: #454877;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #b2bbb3;
+  opacity: 1;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--acao);
+}
+
+/* O limão aparece no texto de decisão, não como preenchimento do canvas. */
+.navegacoes nav a,
+.navegacao-movel a {
+  color: #c1cbc2;
+}
+
+.navegacoes nav a svg,
+.navegacao-movel a svg {
+  color: #abb8ad;
+}
+
+.navegacoes nav a:hover,
+.navegacao-movel a:hover,
+.navegacoes nav a[aria-current],
+.navegacao-movel a[aria-current] {
+  color: var(--texto);
+}
+
+.navegacoes nav a[aria-current] svg,
+.navegacao-movel a[aria-current] svg {
+  color: var(--acao);
+}
+
+.botao.primario {
+  background: var(--acao);
+  color: var(--acao-contraste);
+  border-color: #e7ffaf66;
+  box-shadow: 0 1px 2px #0003;
+}
+
+.botao.primario:hover {
+  background: #d8ff8b;
+}
+
+.botao.secundario {
+  color: #e7ece7;
+}
+
+.botao-icone:hover,
+.botao-texto:hover {
+  color: var(--acao);
+}
+
+.botao-texto,
+.botao-titulo:hover,
+.mais-eventos,
+.estrategia-auditoria > summary {
+  color: var(--acao);
+}
+
+.pular-conteudo {
+  background: #9b9ff5;
+  color: #171824;
+}
+
+.busca:focus-within {
+  border-color: var(--acao);
+  outline: 2px solid #c7f36b52;
+}
+
+.busca input,
+.campo-formulario input,
+.campo-formulario select,
+select {
+  color: var(--texto);
+}
+
+.filtros-complementares label,
+.filtros-complementares select,
+.ordem-registros select,
+.filtro {
+  color: #c4cec5;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--acao);
+}
+
+.lista-registros thead th,
+.tabela-candidaturas th {
+  color: #c0cac1;
+}
+
+.lista-registros td,
+.tabela-candidaturas td {
+  color: #d1dbd2;
+}
+
+.coluna-identidade,
+.celula-empresa small,
+.empresa-detalhe,
+.bloco-detalhe p {
+  color: #c1cbc2;
+}
+
+.vistas-registros nav a[aria-current],
+.acoes-vistas [aria-pressed='true'],
+.alternador .selecionado,
+.abas-candidaturas a[aria-current] {
+  color: var(--texto);
+}
+
+.vistas-registros nav a:hover,
+.alternador button:hover,
+.abas-candidaturas a:hover {
+  color: var(--acao);
+}
+
+.hoje > .numero-dia {
+  /* Fundo original preservado; o marcador continua azul para distinguir a data. */
+  background: #6468d9;
+  color: #fff;
+}
+
+.numero-dia,
+.data-evento > strong {
+  color: #d9e2da;
+}
+
+.evento-calendario {
+  color: #e4ece4;
+}
+
+.evento-calendario > span {
+  color: #bfcdbf;
+}
+
+.e2-score strong,
+.e2-abas button[aria-pressed='true'] {
+  color: var(--acao);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Luna Carreiras — sistema de superfícies do Terminal
+ *
+ * O Terminal virou a referência de acabamento da aplicação: canvas grafite,
+ * camadas de trabalho nítidas, ações limão reservadas para decisão e uma
+ * tipografia compacta que deixa a densidade operacional respirar. Este bloco
+ * fica no fim do tema para que as telas antigas compartilhem a mesma linguagem
+ * sem alterar seus contratos ou componentes.
+ */
+:root {
+  --fundo: #0a0f14;
+  --lateral: #0d1419;
+  --superficie: #111920;
+  --elevada: #151f27;
+  --linha: #27343d;
+  --linha-forte: #3a4a55;
+  --texto: #f7faf4;
+  --secundario: #a6b2b6;
+  --quieto: #7f9098;
+  --menta: #aab3ff;
+  --lima: #c7f36b;
+  --destaque: #c7f36b;
+  --primario: #c7f36b;
+  --acao: #c7f36b;
+  --acao-contraste: #11170d;
+  --sucesso: #8dbfaa;
+  --alerta: #d7ba88;
+  --erro: #e2a3aa;
+  --raio: 10px;
+  --sombra: 0 22px 50px rgb(0 0 0 / 30%);
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: inherit;
+  letter-spacing: -0.006em;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+button:active:not(:disabled),
+a:active {
+  transform: translateY(1px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acao);
+  outline-offset: 3px;
+}
+
+/* Shell */
+.aplicacao {
+  --largura-menu: 232px;
+  background: var(--fundo);
+}
+
+.navegacao-lateral {
+  width: var(--largura-menu);
+  padding: 20px 14px 16px;
+  background: var(--lateral);
+  border-right: 1px solid #1e2a31;
+}
+
+.marca {
+  gap: 12px;
+  min-height: 38px;
+  padding: 0 8px;
+}
+
+.marca-sinal {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #344b2a;
+  border-radius: 9px;
+  background: #182314;
+  box-shadow: inset 0 0 0 1px rgb(199 243 107 / 7%);
+}
+
+.marca strong {
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.marca small {
+  display: block;
+  margin-top: 2px;
+  color: var(--quieto);
+  font-size: 10px;
+  letter-spacing: 0.01em;
+}
+
+.navegacoes {
+  margin-top: 30px;
+}
+
+.navegacoes nav {
+  gap: 4px;
+}
+
+.navegacoes nav a {
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #9aa9ad;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.navegacoes nav a svg {
+  width: 16px;
+  height: 16px;
+  color: #718189;
+}
+
+.navegacoes nav a:hover {
+  background: #142028;
+  border-color: #22313a;
+  color: var(--texto);
+}
+
+.navegacoes nav a[aria-current] {
+  background: #1a252d;
+  border-color: #304049;
+  color: var(--texto);
+  box-shadow: inset 2px 0 var(--acao);
+}
+
+.navegacoes nav a[aria-current] svg {
+  color: var(--acao);
+}
+
+.atalho-busca {
+  margin: 20px 0 26px;
+}
+
+.atalho-busca button {
+  min-height: 36px;
+  padding: 8px 11px;
+  border: 1px solid #26343d;
+  border-radius: 8px;
+  background: #111b22;
+  color: var(--quieto);
+}
+
+.atalho-busca button:hover {
+  border-color: #3a4a55;
+  background: #17232b;
+  color: var(--texto);
+}
+
+.atalho-busca kbd,
+kbd {
+  border-color: #34444d;
+  border-radius: 5px;
+  background: #17232b;
+  color: #b8c4c7;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+}
+
+.mais-navegacao {
+  margin-top: 22px;
+}
+
+.mais-navegacao > summary {
+  padding: 8px 11px;
+  border-radius: 8px;
+  color: var(--quieto);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mais-navegacao > summary:hover {
+  background: #111b22;
+  color: var(--texto);
+}
+
+.rodape-lateral {
+  padding-top: 28px;
+}
+
+.estado-acesso,
+.recolher-menu {
+  min-height: 36px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  color: var(--quieto);
+}
+
+.recolher-menu:hover {
+  background: #142028;
+  color: var(--texto);
+}
+
+.area-aplicacao {
+  inset: 8px 8px 8px var(--largura-menu);
+  background: #10171d;
+  border: 1px solid #2a3740;
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+}
+
+.barra-superior {
+  height: 58px;
+  min-height: 58px;
+  padding: 0 24px;
+  border-bottom-color: var(--linha);
+  background: #10171d;
+}
+
+.caminho-pagina {
+  color: var(--quieto);
+  font-size: 12px;
+}
+
+.caminho-pagina strong {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.caminho-pagina > svg {
+  color: #718189;
+}
+
+.atualizacao-topo {
+  color: var(--quieto);
+}
+
+.acoes-topo {
+  gap: 8px;
+}
+
+.conteudo {
+  padding: 32px 36px 46px;
+}
+
+.cabecalho-pagina {
+  margin-bottom: 30px;
+}
+
+.cabecalho-pagina h1 {
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.cabecalho-pagina p {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: var(--secundario);
+  line-height: 1.65;
+}
+
+/* Controls and common surfaces */
+.botao {
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border-color: #33434d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.botao:hover:not(:disabled) {
+  border-color: #52636d;
+  transform: translateY(-1px);
+}
+
+.botao.primario {
+  border-color: #d9ff8c;
+  background: var(--acao);
+  color: var(--acao-contraste);
+  box-shadow: 0 3px 10px rgb(199 243 107 / 12%);
+}
+
+.botao.primario:hover:not(:disabled) {
+  background: #d8ff8b;
+  box-shadow: 0 5px 14px rgb(199 243 107 / 18%);
+}
+
+.botao.secundario,
+.botao-icone {
+  border-color: #33434d;
+  background: #17232b;
+  color: #d9e3df;
+}
+
+.botao.secundario:hover:not(:disabled),
+.botao-icone:hover:not(:disabled) {
+  border-color: #51636d;
+  background: #1e2d36;
+  color: var(--texto);
+}
+
+.botao.perigo {
+  border-color: #69484f;
+  background: #332126;
+  color: #f0c2c8;
+}
+
+.botao-icone {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 7px;
+}
+
+.botao-texto {
+  min-height: 30px;
+  color: var(--acao);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.botao-texto:hover:not(:disabled) {
+  color: #e1ffa0;
+}
+
+.selo {
+  border-color: #385143;
+  border-radius: 999px;
+  background: #1a2b22;
+  color: #b6dfc4;
+}
+
+.selo.alerta {
+  border-color: #5e4d34;
+  background: #302718;
+  color: #ead09d;
+}
+
+.selo.erro {
+  border-color: #68464d;
+  background: #322126;
+  color: #f0c2c8;
+}
+
+.superficie,
+.caixa-entrada,
+.grade-painel > section,
+.grade-painel > aside,
+.e2-area,
+.e2-folha,
+.e2-documento,
+.e2-materiais,
+.dossie-candidatura,
+.entrevista-principal,
+.entrevista-historico,
+.estrategia-area,
+.estrategia-secao,
+.auditoria {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.superficie {
+  overflow: hidden;
+}
+
+.titulo-secao,
+.dossie-cabecalho,
+.entrevista-cabecalho {
+  border-bottom-color: var(--linha);
+}
+
+.aviso {
+  border-color: #3b4b56;
+  border-radius: 8px;
+  background: #16232b;
+  color: #dce8e3;
+}
+
+.aviso.alerta {
+  border-color: #5d4d35;
+  background: #2a241b;
+  color: #e8d5a8;
+}
+
+.aviso.erro {
+  border-color: #67444c;
+  background: #302126;
+  color: #f0c4ca;
+}
+
+.estado-vazio {
+  border-color: #31414b;
+  border-radius: 10px;
+  background: #121c23;
+  color: var(--secundario);
+}
+
+.estado-vazio strong,
+.estado-vazio h2,
+.estado-vazio h3 {
+  color: var(--texto);
+}
+
+.barra-filtros,
+.filtros-registros {
+  background: #121c23;
+  border-bottom-color: var(--linha);
+}
+
+.busca,
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea,
+select,
+textarea,
+input[type='date'],
+input[type='datetime-local'],
+input[type='search'],
+input[type='text'] {
+  border-color: #33434d;
+  border-radius: 7px;
+  background: #0e171d;
+  color: var(--texto);
+}
+
+.busca:focus-within,
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus,
+select:focus,
+textarea:focus,
+input:focus {
+  border-color: var(--acao);
+  box-shadow: 0 0 0 3px rgb(199 243 107 / 11%);
+  outline: none;
+}
+
+.filtros-complementares label,
+.filtro,
+.ordem-registros select {
+  border-color: #33434d;
+  border-radius: 7px;
+  color: var(--secundario);
+}
+
+.vistas-registros {
+  min-height: 54px;
+  padding: 7px 24px;
+  border-bottom-color: var(--linha);
+  background: #111a21;
+}
+
+.vistas-registros nav a,
+.abas,
+.abas-candidaturas a,
+.alternador button {
+  border-radius: 7px;
+  color: var(--quieto);
+}
+
+.vistas-registros nav a[aria-current],
+.abas-candidaturas a[aria-current],
+.alternador .selecionado,
+.acoes-vistas [aria-pressed='true'] {
+  background: #1d2a32;
+  color: var(--texto);
+  box-shadow: inset 0 -2px var(--acao);
+}
+
+.vistas-registros nav a:hover,
+.abas-candidaturas a:hover,
+.alternador button:hover {
+  background: #17252d;
+  color: var(--texto);
+}
+
+.paginacao {
+  border-color: var(--linha);
+  color: var(--secundario);
+}
+
+/* Data views: panels replace loose hairlines with clear work areas. */
+.lista-registros,
+.tabela-responsiva,
+.quadro-registros,
+.quadro-processos,
+.divisao-caixa,
+.grade-agenda,
+.grade-integracoes {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  overflow: hidden;
+}
+
+.lista-registros thead th,
+.tabela-candidaturas th,
+.dias-semana {
+  background: #17232b;
+  color: #b7c2c5;
+}
+
+.lista-registros td,
+.tabela-candidaturas td {
+  border-bottom-color: #26343d;
+  color: #d4ded9;
+}
+
+.lista-registros tr:hover td,
+.tabela-candidaturas tbody tr:hover {
+  background: #1b2931;
+}
+
+.lista-registros tr.registro-selecionado td {
+  background: #1f3026;
+  box-shadow: inset 2px 0 var(--acao);
+}
+
+.lista-registros .grupo-registros th {
+  background: #121c23;
+  border-bottom-color: var(--linha);
+  color: var(--texto);
+}
+
+.coluna-vaga strong,
+.celula-empresa strong,
+.registro-quadro strong,
+.cartao-candidatura strong {
+  color: var(--texto);
+}
+
+.registro-quadro,
+.cartao-candidatura {
+  border-color: #30414b;
+  border-radius: 8px;
+  background: #17232b;
+}
+
+.registro-quadro:hover,
+.cartao-candidatura:hover {
+  border-color: #50636d;
+  background: #1c2b34;
+}
+
+.indicadores {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: #121c23;
+  overflow: hidden;
+}
+
+.indicador {
+  border-color: var(--linha);
+}
+
+.indicador > strong,
+.e2-score strong {
+  color: var(--acao);
+}
+
+.faixa-prioridade,
+.faixa-saude,
+.faixa-resumo,
+.recorte-aplicado {
+  border-color: var(--linha);
+  border-radius: 8px;
+  background: #121c23;
+}
+
+/* Routine and calendar */
+.recortes-rotina {
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: #111a21;
+}
+
+.recortes-rotina a {
+  border-radius: 7px;
+  color: var(--quieto);
+}
+
+.recortes-rotina a:hover,
+.recortes-rotina a[aria-current] {
+  background: #1d2a32;
+  color: var(--texto);
+}
+
+.rotina-colunas {
+  gap: 22px;
+}
+
+.bloco-trabalho,
+.rotina-agenda,
+.revisoes-rotina,
+.agenda-rotina,
+.vazio-trabalho {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.bloco-trabalho,
+.rotina-agenda {
+  padding: 0;
+  overflow: hidden;
+}
+
+.secao-trabalho,
+.agenda-historico,
+.agenda-rotina,
+.revisoes-rotina {
+  border-color: var(--linha);
+}
+
+.linha-trabalho {
+  padding: 16px 18px;
+  border-color: #26343d;
+}
+
+.linha-trabalho:hover {
+  background: #1a2931;
+}
+
+.agenda-rotina {
+  border-left: 1px solid var(--linha);
+}
+
+.calendario {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.celula-dia {
+  border-color: #26343d;
+}
+
+.celula-dia.outro-mes {
+  background: #10181e;
+}
+
+.hoje > .numero-dia {
+  background: var(--acao);
+  color: var(--acao-contraste);
+}
+
+.dia-selecionado {
+  background: #1c2b33 !important;
+  box-shadow: inset 0 0 0 1px #4d615f;
+}
+
+.evento-calendario {
+  border-color: #3c5260;
+  border-radius: 6px;
+  background: #20303a;
+  color: #e2ece7;
+}
+
+.evento-calendario:hover {
+  border-color: #607582;
+  background: #29404b;
+}
+
+.proximos-eventos {
+  border-left-color: var(--linha);
+  background: #121c23;
+}
+
+.data-evento {
+  border-color: #3b4d57;
+  background: #17262e;
+}
+
+/* Detail workspaces */
+.painel-lateral {
+  width: min(620px, 100vw);
+  border-color: #3a4b55;
+  border-radius: 12px 0 0 12px;
+  background: #121b22;
+  box-shadow: -24px 0 70px rgb(0 0 0 / 35%);
+}
+
+.painel-lateral > header,
+.topo-detalhe {
+  border-color: var(--linha);
+  background: #151f27;
+}
+
+.corpo-detalhe,
+.bloco-detalhe,
+.acomp-secao-topo,
+.acomp-compromisso,
+.acomp-mensagem,
+.dossie-bloco,
+.dossie-perguntas article,
+.entrevista-transcricao,
+.entrevista-fontes,
+.entrevista-acervo {
+  border-color: #2c3c46;
+  border-radius: 9px;
+  background: #151f27;
+}
+
+.grade-dados dt,
+.campo-dados dt,
+.campo-formulario label,
+.acomp-form label,
+.entrevista-fontes label {
+  color: var(--quieto);
+}
+
+.acomp-topo,
+.acomp-proxima,
+.acomp-nota-vazia,
+.acomp-anotacao,
+.acomp-historico li,
+.acomp-agendamento,
+.acomp-preparacao,
+.acomp-respostas,
+.dossie-nota,
+.dossie-carregando {
+  border-color: var(--linha);
+}
+
+.acomp-icone-evento,
+.dossie-icone,
+.icone-atividade {
+  border-color: #3a4b55;
+  background: #1b2a32;
+  color: var(--acao);
+}
+
+.acomp-situacao,
+.entrevista-sinal,
+.entrevista-privacidade {
+  color: var(--secundario);
+}
+
+.acomp-confirmacao-inline,
+.conteudo-indisponivel,
+.opcoes-revisao > label {
+  border-color: #3b4d57;
+  border-radius: 8px;
+  background: #17242c;
+}
+
+.opcoes-revisao > label.escolhida {
+  border-color: #7d9850;
+  background: #21301e;
+  box-shadow: inset 2px 0 var(--acao);
+}
+
+.dossie-grade,
+.entrevista-corpo {
+  gap: 18px;
+}
+
+.entrevista-principal,
+.entrevista-historico {
+  box-shadow: none;
+}
+
+.entrevista-historico > header {
+  border-bottom-color: var(--linha);
+}
+
+.entrevista-historico li button:hover,
+.entrevista-historico li button.selecionada {
+  background: #1d2b33;
+}
+
+/* Dialogs and recovery feedback */
+dialog,
+.busca-global,
+.menu-movel {
+  border-color: #3a4b55;
+  border-radius: 12px;
+  background: #121b22;
+  box-shadow: var(--sombra);
+}
+
+dialog::backdrop,
+.busca-global::backdrop,
+.menu-movel::backdrop {
+  background: rgb(4 8 11 / 72%);
+  backdrop-filter: blur(3px);
+}
+
+.busca-global header,
+.busca-global footer {
+  border-color: var(--linha);
+}
+
+.resultados-busca-global button:hover,
+.resultados-busca-global button:focus-visible {
+  background: #1d2b33;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #17232b 25%, #22333d 50%, #17232b 75%);
+}
+
+/* Keep motion purposeful and remove it for users who request less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .superficie,
+  .bloco-trabalho,
+  .rotina-agenda,
+  .painel-lateral,
+  .dossie-bloco,
+  .entrevista-principal,
+  .entrevista-historico {
+    animation: luna-surface-in 220ms ease both;
+  }
+}
+
+@keyframes luna-surface-in {
+  from {
+    opacity: 0.82;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1050px) {
+  .aplicacao {
+    --largura-menu: 204px;
+  }
+
+  .conteudo {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 720px) {
+  .area-aplicacao {
+    inset: 0 0 65px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .barra-superior {
+    height: 54px;
+    min-height: 54px;
+    padding-inline: 16px;
+  }
+
+  .conteudo {
+    padding: 24px 18px 36px;
+  }
+
+  .cabecalho-pagina h1 {
+    font-size: 23px;
+  }
+
+  .botao {
+    min-height: 42px;
+  }
+
+  .botao-icone {
+    width: 40px;
+    min-height: 40px;
+  }
+
+  .superficie,
+  .lista-registros,
+  .tabela-responsiva,
+  .quadro-registros,
+  .quadro-processos,
+  .divisao-caixa,
+  .grade-agenda,
+  .grade-integracoes,
+  .bloco-trabalho,
+  .rotina-agenda,
+  .painel-lateral {
+    border-radius: 9px;
+  }
+
+  .painel-lateral {
+    width: 100vw;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .agenda-rotina {
+    border-left: 0;
+    border-top: 1px solid var(--linha);
+  }
+}
+
+/*
+ * Refino de espaçamento — áreas operacionais
+ *
+ * Estas regras dão a cada tela um ritmo próprio de leitura sem transformar
+ * todos os conteúdos em cartões. A borda continua indicando uma superfície;
+ * o espaço interno passa a separar título, contexto, dados e ação.
+ */
+
+.pagina-visao-geral .cabecalho-pagina,
+.pagina-estrategia .cabecalho-pagina,
+.pagina-entrevista .cabecalho-pagina,
+.pagina-processos .cabecalho-pagina,
+.pagina-preparacao .cabecalho-pagina,
+.pagina-saude .cabecalho-pagina {
+  margin-bottom: 32px;
+}
+
+/* Minha rotina */
+.pagina-visao-geral .recortes-rotina {
+  margin-bottom: 26px;
+  padding: 10px 14px;
+}
+
+.pagina-visao-geral .rotina-colunas {
+  gap: 24px;
+  align-items: start;
+}
+
+.pagina-visao-geral .bloco-trabalho {
+  margin-bottom: 24px;
+}
+
+.pagina-visao-geral .bloco-trabalho > .secao-trabalho,
+.pagina-visao-geral .rotina-agenda > .secao-trabalho {
+  padding: 22px 24px 18px;
+}
+
+.pagina-visao-geral .linha-trabalho {
+  min-height: 82px;
+  padding: 18px 24px;
+  gap: 14px;
+}
+
+.pagina-visao-geral .revisoes-rotina > a {
+  min-height: 72px;
+  padding: 18px 24px;
+  gap: 14px;
+}
+
+.pagina-visao-geral .rotina-agenda {
+  padding: 0;
+}
+
+.pagina-visao-geral .agenda-rotina {
+  margin: 0 24px 22px;
+  border: 0;
+  border-block: 1px solid var(--linha);
+}
+
+.pagina-visao-geral .agenda-rotina li {
+  padding: 17px 0;
+}
+
+.pagina-visao-geral .vazio-agenda {
+  padding: 34px 24px 30px;
+}
+
+.pagina-visao-geral .agenda-abrir {
+  width: calc(100% - 48px);
+  margin-inline: 24px;
+}
+
+.pagina-visao-geral .agenda-historico {
+  margin-top: 24px;
+  padding: 22px 24px 25px;
+}
+
+.pagina-visao-geral .nota-fluxo {
+  margin-top: 6px;
+  padding-inline: 2px;
+}
+
+/* Resultados */
+.pagina-estrategia .estrategia-area {
+  gap: 26px;
+  padding: 24px;
+}
+
+.pagina-estrategia .estrategia-filtros {
+  padding-bottom: 22px;
+}
+
+.pagina-estrategia .estrategia-filtros-principais {
+  gap: 14px;
+}
+
+.pagina-estrategia .estrategia-acoes-filtros {
+  margin-top: 16px;
+}
+
+.pagina-estrategia .estrategia-abertura {
+  gap: 24px;
+}
+
+.pagina-estrategia .estrategia-secao {
+  padding: 24px 26px;
+}
+
+.pagina-estrategia .estrategia-secao > p {
+  margin-bottom: 22px;
+}
+
+.pagina-estrategia .estrategia-funil li {
+  padding: 20px 0;
+}
+
+.pagina-estrategia .estrategia-cobertura {
+  padding: 24px 26px;
+  border: 1px solid var(--linha);
+  border-radius: 9px;
+  background: var(--elevada);
+}
+
+.pagina-estrategia .estrategia-cobertura dl {
+  margin-top: 20px;
+}
+
+.pagina-estrategia .estrategia-topo-secao {
+  margin-bottom: 22px;
+}
+
+.pagina-estrategia .estrategia-desfechos,
+.pagina-estrategia .estrategia-orientacoes {
+  gap: 24px;
+}
+
+/* Entrevista */
+.pagina-entrevista .entrevista {
+  gap: 26px;
+}
+
+.pagina-entrevista .entrevista-controles {
+  gap: 16px;
+  padding: 18px 0 20px;
+}
+
+.pagina-entrevista .entrevista-acoes {
+  gap: 10px;
+}
+
+.pagina-entrevista .entrevista-corpo {
+  gap: 24px;
+}
+
+.pagina-entrevista .entrevista-principal {
+  overflow: hidden;
+}
+
+.pagina-entrevista .entrevista-cabecalho {
+  padding: 20px 24px 16px;
+}
+
+.pagina-entrevista .entrevista-leitura {
+  min-height: 300px;
+  margin: 0 24px;
+  padding: 28px;
+  border-radius: 9px;
+}
+
+.pagina-entrevista .entrevista-refinar {
+  padding: 16px 24px 0;
+}
+
+.pagina-entrevista .entrevista-manual {
+  margin: 20px 24px 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linha);
+}
+
+.pagina-entrevista .entrevista-historico {
+  overflow: hidden;
+}
+
+.pagina-entrevista .entrevista-historico > header {
+  padding: 20px 22px 16px;
+}
+
+.pagina-entrevista .entrevista-historico > ol {
+  padding: 0 12px 12px;
+}
+
+.pagina-entrevista .entrevista-historico > .entrevista-ajuda {
+  padding: 0 22px 24px;
+}
+
+.pagina-entrevista .entrevista-transcricao,
+.pagina-entrevista .entrevista-fontes {
+  margin-top: 0;
+  padding: 22px 24px 24px;
+}
+
+.pagina-entrevista .entrevista-transcricao > summary,
+.pagina-entrevista .entrevista-fontes > summary {
+  margin-bottom: 16px;
+}
+
+.pagina-entrevista .entrevista-transcricao [role='log'] {
+  padding: 14px 16px;
+}
+
+.pagina-entrevista .entrevista-privacidade {
+  margin-top: -8px;
+}
+
+/* Processos */
+.pagina-processos .resumo-processos {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.pagina-processos .resumo-processos button {
+  padding: 10px 12px;
+}
+
+.pagina-processos .barra-filtros.isolada {
+  padding: 12px 0 20px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.pagina-processos .grade-processos {
+  gap: 20px 24px;
+}
+
+.pagina-processos .cartao-processo {
+  min-height: 238px;
+  padding: 22px 0 20px;
+}
+
+.pagina-processos .cartao-processo > header {
+  margin-bottom: 16px;
+}
+
+.pagina-processos .empresa-processo {
+  margin: 6px 0 20px;
+}
+
+.pagina-processos .anotacao-processo {
+  padding-top: 16px;
+}
+
+.pagina-processos .cartao-processo footer {
+  padding-top: 16px;
+  margin-top: 20px;
+}
+
+/* Dossiês e preparação */
+.pagina-preparacao .e2-area {
+  gap: 26px;
+  padding: 24px;
+}
+
+.pagina-preparacao .e2-abertura {
+  gap: 24px;
+}
+
+.pagina-preparacao .e2-filtros {
+  gap: 18px;
+  padding: 2px 0 4px;
+}
+
+.pagina-preparacao .e2-estudio {
+  gap: 24px;
+}
+
+.pagina-preparacao .e2-materiais {
+  gap: 1px;
+}
+
+.pagina-preparacao .e2-materiais button {
+  padding: 18px 20px;
+  gap: 8px;
+}
+
+.pagina-preparacao .e2-documento {
+  gap: 24px;
+  padding: 24px;
+}
+
+.pagina-preparacao .e2-documento > header {
+  padding-bottom: 20px;
+}
+
+.pagina-preparacao .dossie-referencia-geral {
+  padding: 22px;
+  gap: 18px;
+}
+
+.pagina-preparacao .dossie-referencia-geral dl {
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.pagina-preparacao .e2-respostas {
+  gap: 24px;
+}
+
+/* Integrações */
+.pagina-saude .faixa-saude {
+  margin-bottom: 24px;
+  padding: 21px 24px;
+  gap: 16px;
+}
+
+.pagina-saude .grade-integracoes {
+  gap: 18px 20px;
+  margin-bottom: 26px;
+}
+
+.pagina-saude .cartao-integracao {
+  min-height: 250px;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--superficie);
+}
+
+.pagina-saude .cartao-integracao > header {
+  margin-bottom: 22px;
+}
+
+.pagina-saude .cartao-integracao > dl {
+  margin-top: 22px;
+}
+
+.pagina-saude .cartao-integracao dt {
+  margin-top: 18px;
+}
+
+.pagina-saude .auditoria {
+  margin-top: 26px;
+  padding: 0 24px 24px;
+}
+
+.pagina-saude .auditoria > .titulo-secao {
+  margin-inline: -24px;
+  padding-inline: 24px;
+}
+
+/* Compact composition for narrow windows. */
+@media (max-width: 720px) {
+  .pagina-visao-geral .cabecalho-pagina,
+  .pagina-estrategia .cabecalho-pagina,
+  .pagina-entrevista .cabecalho-pagina,
+  .pagina-processos .cabecalho-pagina,
+  .pagina-preparacao .cabecalho-pagina,
+  .pagina-saude .cabecalho-pagina {
+    margin-bottom: 24px;
+  }
+
+  .pagina-visao-geral .bloco-trabalho > .secao-trabalho,
+  .pagina-visao-geral .rotina-agenda > .secao-trabalho {
+    padding: 18px 18px 15px;
+  }
+
+  .pagina-visao-geral .linha-trabalho,
+  .pagina-visao-geral .revisoes-rotina > a {
+    min-height: 76px;
+    padding: 16px 18px;
+  }
+
+  .pagina-visao-geral .agenda-rotina {
+    margin-inline: 18px;
+  }
+
+  .pagina-visao-geral .vazio-agenda {
+    padding: 28px 18px 24px;
+  }
+
+  .pagina-visao-geral .agenda-abrir {
+    width: calc(100% - 36px);
+    margin-inline: 18px;
+  }
+
+  .pagina-visao-geral .agenda-historico {
+    padding: 18px 18px 22px;
+  }
+
+  .pagina-estrategia .estrategia-area,
+  .pagina-preparacao .e2-area {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .pagina-estrategia .estrategia-secao,
+  .pagina-estrategia .estrategia-cobertura,
+  .pagina-preparacao .e2-documento {
+    padding: 19px 18px;
+  }
+
+  .pagina-estrategia .estrategia-abertura,
+  .pagina-entrevista .entrevista-corpo,
+  .pagina-preparacao .e2-estudio {
+    gap: 18px;
+  }
+
+  .pagina-entrevista .entrevista-cabecalho {
+    padding: 18px 18px 15px;
+  }
+
+  .pagina-entrevista .entrevista-leitura {
+    min-height: 250px;
+    margin-inline: 18px;
+    padding: 22px 18px;
+  }
+
+  .pagina-entrevista .entrevista-refinar {
+    padding-inline: 18px;
+  }
+
+  .pagina-entrevista .entrevista-manual {
+    margin-inline: 18px;
+    margin-bottom: 20px;
+  }
+
+  .pagina-entrevista .entrevista-historico > header,
+  .pagina-entrevista .entrevista-historico > .entrevista-ajuda {
+    padding-inline: 18px;
+  }
+
+  .pagina-entrevista .entrevista-transcricao,
+  .pagina-entrevista .entrevista-fontes {
+    padding: 18px;
+  }
+
+  .pagina-processos .grade-processos {
+    gap: 14px;
+  }
+
+  .pagina-processos .cartao-processo {
+    min-height: 0;
+    padding: 19px 0 18px;
+  }
+
+  .pagina-saude .faixa-saude {
+    padding: 18px;
+  }
+
+  .pagina-saude .grade-integracoes {
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .pagina-saude .cartao-integracao {
+    min-height: 0;
+    padding: 19px 18px 20px;
+  }
+
+  .pagina-saude .auditoria {
+    padding-inline: 18px;
+  }
+
+  .pagina-saude .auditoria > .titulo-secao {
+    margin-inline: -18px;
+    padding-inline: 18px;
+  }
+}
+
+/* Processos — segunda passagem: lista de trabalho, não um mosaico de cartões. */
+.pagina-processos .resumo-processos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  margin-bottom: 20px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: #101a20;
+}
+
+.pagina-processos .resumo-processos button {
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+}
+
+.pagina-processos .resumo-processos button:hover,
+.pagina-processos .resumo-processos button.ativo {
+  border-color: #3a4b55;
+  background: #1a2931;
+}
+
+.pagina-processos .barra-filtros.isolada {
+  align-items: center;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--superficie);
+}
+
+.pagina-processos .barra-filtros.isolada .busca {
+  max-width: 520px;
+  min-height: 38px;
+}
+
+.pagina-processos .grade-processos {
+  align-items: start;
+  gap: 18px 20px;
+}
+
+.pagina-processos .cartao-processo {
+  min-height: 0;
+  align-self: start;
+  padding: 20px 22px 0;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--superficie);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.pagina-processos .cartao-processo:hover {
+  border-color: #40535f;
+  background: #131f27;
+}
+
+.pagina-processos .cartao-processo > header {
+  margin-bottom: 18px;
+}
+
+.pagina-processos .cartao-processo h2 {
+  line-height: 1.5;
+}
+
+.pagina-processos .empresa-processo {
+  margin: 7px 0 19px;
+}
+
+.pagina-processos .anotacao-processo {
+  min-height: 0;
+  flex: none;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--linha);
+}
+
+.pagina-processos .cartao-processo footer {
+  margin: 0 -22px;
+  padding: 13px 22px;
+  background: #0f171d;
+  border-top: 1px solid var(--linha);
+}
+
+.pagina-processos .cartao-processo footer .botao-texto {
+  min-height: 36px;
+}
+
+.pagina-processos > .paginacao {
+  margin-top: 24px;
+  padding-block: 14px;
+  border-block: 1px solid var(--linha);
+}
+
+.pagina-processos > .nota-pagina {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+}
+
+@media (max-width: 900px) {
+  .pagina-processos .resumo-processos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pagina-processos .resumo-processos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .pagina-processos .resumo-processos button {
+    min-height: 42px;
+    padding-inline: 9px;
+  }
+
+  .pagina-processos .barra-filtros.isolada {
+    align-items: stretch;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .pagina-processos .barra-filtros.isolada .busca {
+    max-width: none;
+  }
+
+  .pagina-processos .cartao-processo {
+    padding: 18px 18px 0;
+  }
+
+  .pagina-processos .cartao-processo footer {
+    margin-inline: -18px;
+    padding-inline: 18px;
+  }
+
+  .pagina-processos > .paginacao {
+    margin-top: 18px;
+  }
+}

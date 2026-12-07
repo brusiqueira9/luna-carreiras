@@ -1,0 +1,12 @@
+import {Busca} from '../componentes/Interface';
+import type {Filtros} from '../navegacao';
+import {Respostas} from '../inteligencia/Preparacao';
+import {materialRecente,type Carreira} from './dados';
+
+export function MinhaEntrevista({id,carreira,executar,ocupado,navegacao:n}:{id:string;carreira:Carreira;executar:(acao:()=>Promise<void>,sucesso:string)=>Promise<boolean>;ocupado:boolean;navegacao:Filtros}){
+ const p=materialRecente(carreira.materiais,id,'entrevista');
+ const parte=n.filtros.get('conversa')==='tecnica'?'tecnica':'rh',busca=n.filtros.get('assunto')||'',compacto=n.filtros.get('compacto')==='sim';
+ const setParte=(v:string)=>n.alterar('conversa',v),setBusca=(v:string)=>n.alterar('assunto',v),setCompacto=(v:boolean)=>n.alterar('compacto',v?'sim':'');
+ if(!p)return <section className="fluxo-etapa-vazia"><h3>Prepare-se para a conversa</h3><p>A Luna vai reunir perguntas, respostas fundamentadas e exemplos do seu histórico para esta vaga.</p><button className="botao primario" disabled={ocupado} onClick={()=>void executar(()=>carreira.preparar(id,'entrevista'),'Sua preparação de entrevista está pronta.')}>Preparar minha entrevista</button></section>;
+ return <section className="minha-entrevista"><h3>Treine uma conversa de cada vez</h3><p>Use como apoio e adapte a resposta ao seu jeito de falar. Os exemplos vêm do seu histórico confirmado.</p><div className="fluxo-abas" aria-label="Tipo de entrevista"><button aria-pressed={parte==='rh'} onClick={()=>setParte('rh')}>Conversa com RH</button><button aria-pressed={parte==='tecnica'} onClick={()=>setParte('tecnica')}>Técnica / gestor</button></div><div className="entrevista-busca"><Busca valor={busca} alterar={setBusca} rotulo="Buscar assunto da entrevista" placeholder="Ex.: ERP, trajetória, Protheus…"/><label><input type="checkbox" checked={compacto} onChange={e=>setCompacto(e.target.checked)}/>Roteiro compacto</label></div><Respostas itens={p.conteudo[parte]||[]} compacto={compacto} busca={busca}/><details className="fluxo-detalhe"><summary>Perguntas que você pode fazer ao recrutador</summary><ul>{p.conteudo.perguntas_ao_recrutador?.map(t=><li key={t}>{t}</li>)}</ul></details><details className="fluxo-detalhe"><summary>Exemplos reais para lembrar antes da entrevista</summary>{p.conteudo.casos_documentados?.map((e,i)=><p key={i}>{e.texto}</p>)}</details><p className="fluxo-rodape">Alguma informação ainda precisa ser confirmada? Trate como pergunta para a conversa, sem preencher a lacuna com suposições.</p></section>;
+}

@@ -1,0 +1,4 @@
+export interface FonteEntrevista {id:string;nome:string;origem:string;natureza:string;versao:string;paginas?:number;caracteres:number;categoria?:string;origens?:string[];atualidade?:string;editavel?:boolean}
+export interface FontesEntrevista {versao:string;atualizado:string;fontes:FonteEntrevista[];modelo_transcricao:string;modelo_resposta:string;versao_aplicacao:string;sincronizacao?:{estado?:string;mensagem?:string;atualizado?:string};totais?:Record<string,number>}
+export interface RespostaEntrevista {id:string;pergunta:string;resposta:string;fontes:{id:string;trecho:string}[];limitacao:string;revisao_pergunta:number;fontes_versao:string;geracao_ms:number;apos_estabilizacao_ms:number}
+export interface EventoEntrevista {tipo:string;sessao?:string;revisao?:number;texto?:string;consolidada?:boolean;pergunta?:string;ativa?:boolean;bytes_pcm?:number;transcricoes?:number;[chave:string]:unknown}
